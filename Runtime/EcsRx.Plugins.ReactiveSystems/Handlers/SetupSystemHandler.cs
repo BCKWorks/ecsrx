@@ -105,7 +105,9 @@ namespace EcsRx.Plugins.ReactiveSystems.Handlers
 
         IEnumerator customCoroutine(ISetupSystem system, IEntity entity)
         {
-            yield return new WaitForEndOfFrame();
+            Debug.Log("Custom Coroutine Start");
+            yield return new WaitForSeconds(1);
+            Debug.Log("Custom Coroutine End");
             system.Setup(entity);
         }
 

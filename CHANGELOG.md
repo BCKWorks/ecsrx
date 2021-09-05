@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this package will be documented in this file.
 
+## [1.1.7] - 2021-09-05
+
+### Changed
+
+- some delay 1 seconds
+
 ## [1.1.6] - 2021-09-05
 
 ### Changed
