@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this package will be documented in this file.
 
+## [1.1.8] - 2021-09-05
+
+### Fixed
+
+- Task.delay restored
+
 ## [1.1.7] - 2021-09-05
 
 ### Changed

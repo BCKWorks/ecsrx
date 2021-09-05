@@ -18,10 +18,8 @@ namespace EcsRx.Extensions
         {
             while (!predicate(entity))
             {
-                await Observable.NextFrame();  // like yield return null
-                await Observable.Timer(TimeSpan.FromSeconds(1));
+                await Task.Delay(1000);
             }
-            //Task.Delay(1000); }
 
             return entity;
         }
