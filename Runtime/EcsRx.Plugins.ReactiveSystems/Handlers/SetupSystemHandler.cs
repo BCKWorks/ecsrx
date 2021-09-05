@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using EcsRx.Attributes;
 using EcsRx.Collections;
@@ -10,6 +11,7 @@ using EcsRx.MicroRx.Disposables;
 using EcsRx.MicroRx.Extensions;
 using EcsRx.Plugins.ReactiveSystems.Systems;
 using EcsRx.Systems;
+using UnityEngine;
 
 namespace EcsRx.Plugins.ReactiveSystems.Handlers
 {
@@ -95,10 +97,16 @@ namespace EcsRx.Plugins.ReactiveSystems.Handlers
                 .ContinueWith(x =>
                 {
                     _entitySubscriptions[system].Remove(x.Result.Id);
-                    system.Setup(x.Result);
+                    UniRx.MainThreadDispatcher.StartCoroutine(customCoroutine(system, x.Result));
                 });
 
             return disposable;
+        }
+
+        IEnumerator customCoroutine(ISetupSystem system, IEntity entity)
+        {
+            yield return new WaitForEndOfFrame();
+            system.Setup(entity);
         }
 
         public void Dispose()
