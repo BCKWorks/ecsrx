@@ -2,7 +2,7 @@
   "name": "com.bckworks.ecsrx",
   "displayName": "BCKWorks EcsRx",
   "description": "A reactive take on the ECS pattern for .net game developers",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "unity": "2021.1",
   "keywords": [],
   "homepage": "https://github.com/BCKWorks/ecsrx#readme",
@@ -27,5 +27,8 @@
     "Editor",
     "Runtime",
     "Samples~"
-  ]
+  ],
+  "dependencies": {
+    "com.bckworks.unirx": "1.1.2"
+  }
 }

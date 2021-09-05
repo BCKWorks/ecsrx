@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -6,6 +7,8 @@ using EcsRx.Blueprints;
 using EcsRx.Components;
 using EcsRx.Entities;
 using EcsRx.Groups;
+using UnityEngine;
+using UniRx;
 
 namespace EcsRx.Extensions
 {
@@ -13,8 +16,12 @@ namespace EcsRx.Extensions
     {
         public static async Task<IEntity> WaitForPredicateMet(this IEntity entity, Predicate<IEntity> predicate)
         {
-            while(!predicate(entity))
-            { await Task.Delay(1000); }
+            while (!predicate(entity))
+            {
+                await Observable.NextFrame();  // like yield return null
+                await Observable.Timer(TimeSpan.FromSeconds(1));
+            }
+            //Task.Delay(1000); }
 
             return entity;
         }

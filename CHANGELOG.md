@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this package will be documented in this file.
 
+## [1.1.5] - 2021-09-05
+
+### Changed
+
+- WaitForPredicateMet Task.Delay to Observable.Timer (unity thread exception)
+
 ## [1.1.4] - 2021-04-14
 
 ### Restored

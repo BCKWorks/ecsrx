@@ -1,7 +1,9 @@
 {
     "name": "bckworks.ecsrx",
     "rootNamespace": "",
-    "references": [],
+    "references": [
+        "GUID:412f5501a8386a24e90f72bf2239de4e"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": true,
