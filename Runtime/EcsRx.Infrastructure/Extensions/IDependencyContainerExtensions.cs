@@ -185,7 +185,7 @@ namespace EcsRx.Infrastructure.Extensions
 
             foreach (var applicableSystemType in applicableSystems)
             {
-                container.UnbindId(typeof(ISystem), applicableSystemType, applicableSystemType.Name);
+                container.UnbindId(typeof(ISystem), applicableSystemType, applicableSystemType.FullName);
             }
         }
 

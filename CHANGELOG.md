@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this package will be documented in this file.
 
+## [1.1.9] - 2021-09-13
+
+### Changed
+
+- UnbindApplicableSystems applicableSystemType.Name to .FullName
+
 ## [1.1.8] - 2021-09-05
 
 ### Fixed
