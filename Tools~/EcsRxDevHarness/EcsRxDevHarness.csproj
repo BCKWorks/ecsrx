@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Dev-only build/run harness for the EcsRx UPM package.
+
+    This is NOT part of the published Unity package: it lives in a `Tools~`
+    folder (ignored by the Unity asset database) and is excluded from the
+    npm `files` whitelist in package.json. It exists purely so the pure-.NET
+    core of the package can be compiled and exercised outside the Unity Editor.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>EcsRxDevHarness</AssemblyName>
+    <RootNamespace>EcsRxHarness</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Compile the package's Runtime sources directly (path relative to this project). -->
+    <Compile Include="../../Runtime/**/*.cs" />
+    <!-- Harness sources: Unity/UniRx stubs + the demo entry point. -->
+    <Compile Include="$(MSBuildProjectDirectory)/src/**/*.cs" />
+  </ItemGroup>
+
+</Project>
