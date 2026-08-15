@@ -1,0 +1,6 @@
+bin/
+obj/
+
+# The repository root .gitignore ignores *.csproj (Unity regenerates its own).
+# This harness csproj is hand-written dev tooling, so keep it tracked.
+!EcsRxDevHarness.csproj
